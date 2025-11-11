@@ -2,6 +2,8 @@ name: Build and Release Standalone Artifacts
 
 on:
   push:
+    branches:
+      - main
     tags:
       - 'v*'   # build whenever you push a tag like v1.0.0
 
