@@ -1,0 +1,45 @@
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[project]
+name = "atomistic-transformations"
+version = "0.1.0"
+description = "Standalone scripts for manipulating supercell transformations"
+authors = [{ name = "Oleksandr Foia", email = "foia.alexander@gmail.com" }]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11,<3.14"
+
+[tool.poetry.dependencies]
+python = ">=3.11,<3.14"
+matplotlib = "*"
+numpy = "2.3.4"
+pyinstaller = ">=6.16.0,<7.0.0"
+pyside6 = ">=6.10.0,<7.0.0"
+scipy = ">=1.16.2,<2.0.0"
+pymatgen = "^2025.10.7"
+ase = "^3.26.0"
+py3dmol = "^2.5.3"
+
+[tool.poetry.scripts]
+atomistic-transformations = "atomistic_transformations.main:main"
+
+[tool.poe.tasks]
+lint = "ruff check  ."
+lint_fix = """
+ruff check . --fix
+ruff format .
+"""
+format = "ruff format ."
+build = "pyinstaller --onefile src/atomistic_transformations/main.py --name atomistic-transformations"
+clean = "python -c \"import shutil, os; [shutil.rmtree(p, ignore_errors=True) for p in ('build','dist')]; os.remove('atomistic-transformations.spec') if os.path.exists('atomistic-transformations.spec') else None\""
+release = "python tasks/release.py"
+
+[tool.poetry.group.dev.dependencies]
+poethepoet = ">=0.37.0,<0.38.0"
+pytest = ">=8.4.2,<9.0.0"
+scipy-stubs = ">=1.16.2.4,<2.0.0.0"
+ruff = "^0.14.4"
+black = "^25.9.0"
+mypy = "^1.18.2"

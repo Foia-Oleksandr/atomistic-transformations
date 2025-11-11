@@ -1,0 +1,6 @@
+/dist/
+/build/
+/draft/
+/atomistic-transformations.spec
+/poetry.lock
+/.idea/
